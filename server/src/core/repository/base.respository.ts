@@ -22,8 +22,7 @@ export abstract class BaseRepository<TTable extends PgTable<any>, TRow> {
 
     async create (data: Partial<TRow>) {
         // @ts-expect-error: Drizzle type inference limitation
-        const [ created ] = await this.db.insert(this.table).values(data).returning();
-        return created;
+        await this.db.insert(this.table).values(data).returning();
     }
 
     async update (id: string, data: Partial<TRow>): Promise<TRow | null> {
