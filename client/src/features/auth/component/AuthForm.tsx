@@ -1,0 +1,45 @@
+import { Form, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
+import {
+	FormControl,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage
+} from "../../../components/ui/form";
+import { Input } from "../../../components/ui/input";
+
+
+type formField<T extends FieldValues> = {
+	name: Path<T>;
+	label: string;
+	type: string;
+	placeholder?: string;
+}
+
+interface IAuthFormProps<T extends FieldValues> {
+	fields: formField<T>[];
+    onSubmit: (value: T) => void;
+    form:UseFormReturn<T>
+}
+
+function AuthForm<T extends FieldValues> ({ fields, onSubmit, form }: IAuthFormProps<T>) {
+    return (
+        <Form {...form}>
+            <form onSubmit={ form.handleSubmit(onSubmit) } className="space-y-4">
+                { fields.map((field1) => (
+                    <FormField name={ field1.name } control={ form.control } render={ ({ field }) => (
+                    <FormItem>
+                            <FormLabel>{ field1.label}</FormLabel>
+                        <FormControl>
+                            <Input type={field1.type}  placeholder={field1.placeholder} {...field}/>
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>    
+                   )}/>       
+                ))}
+            </form>
+        </Form>
+    );
+}
+
+export default AuthForm;
