@@ -11,11 +11,12 @@
     "dev": "nodemon --watch src --exec ts-node src/server.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "migrate":"npx drizzle-kit generate && npx drizzle-kit migrate",
-    "rollBack":"npx drizzle-kit rollback"
+    "migrate": "npx drizzle-kit generate && npx drizzle-kit migrate",
+    "rollBack": "npx drizzle-kit rollback"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "drizzle-kit": "^0.31.4",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.9",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/jest": "^30.0.0",
