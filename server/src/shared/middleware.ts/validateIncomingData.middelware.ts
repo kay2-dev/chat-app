@@ -5,22 +5,23 @@
 
 import { NextFunction, Request, Response } from "express";
 import { ZodObject } from "zod";
+import { BadRequestErr } from "../errorhandler/appErr";
 
-const validateIncomingData = (schema: ZodObject) => (request: Request, response: Response, next: NextFunction) => {
+export const validateIncomingData = (schema: ZodObject) => (request: Request, response: Response, next: NextFunction) => {
     try
     {
         const parsedData = schema.safeParse(request.body)
 
         if (parsedData.error)
         {
-            throw new Error(parsedData.error.message)
+            next(new BadRequestErr(parsedData.error.message))
         } else
         {
             next()
         }
     } catch (error: any)
     {
-        response.status(400).json({ error: error.message })
+        next(new BadRequestErr(error.message))
     }
 
 }
