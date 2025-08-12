@@ -1,0 +1,43 @@
+src/
+  features/
+    auth/
+      schemas/
+        loginSchema.ts
+        registerSchema.ts
+      hooks/
+        useLogin.ts
+        useRegister.ts
+      services/
+        authService.ts
+      views/
+        LoginFormView.tsx
+        RegisterFormView.tsx
+    chat/
+      schemas/
+        messageListSchema.ts
+        sendMessageFormSchema.ts
+      hooks/
+        useChats.ts
+        useSendMessage.ts
+      services/
+        chatService.ts
+      views/
+        ChatListView.tsx
+        MessageFormView.tsx
+  ui/
+    views/           # Generic schema-driven views
+      FormView.tsx
+      ListView.tsx
+      ProfileView.tsx
+    components/      # Low-level reusable components
+      Input.tsx
+      Button.tsx
+      FeedbackMessage.tsx
+    layouts/
+      MainLayout.tsx
+      AuthLayout.tsx
+  lib/
+    queryClient.ts
+    axiosInstance.ts
+  types/
+    global.ts        # Global types if needed
