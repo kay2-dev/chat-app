@@ -1,7 +1,11 @@
 import { Response, Request, NextFunction } from "express";
 import { BadRequestErr } from "../../shared/errorhandler/appErr";
 import { authService } from "./auth.service";
-import { NewUser } from "./auth.types";
+import { NewUser, TUser } from "./auth.types";
+
+
+
+
 
 export const authController = {
     register: async (request: Request, response: Response, next: NextFunction) => {
@@ -18,6 +22,8 @@ export const authController = {
     login: async (request: Request, response: Response, next: NextFunction) => {
         try
         {
+            const { refreshToken, acessToken } = await authService.login(request.body as TUser)
+            response.cookie
             response.status(201).json({})
             next()
         } catch (error: any)
