@@ -1,8 +1,9 @@
 import { Router } from 'express'
 import { authController } from './auth.controller'
+import { endPoints } from '../../shared/constant/endPoints.constants'
 
-const authRouter = Router()
+export const authRouter = Router()
 
 
-authRouter.post('/register', authController.register)
-authRouter.post('/login', authController.login)
+authRouter.post(endPoints.auth.register, authController.register)
+authRouter.post(endPoints.auth.login, authController.login)
