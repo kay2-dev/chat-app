@@ -9,3 +9,4 @@ export const authRouter = Router()
 
 authRouter.post(endPoints.auth.register, validateIncomingData(registerSchema), authController.register)
 authRouter.post(endPoints.auth.login, validateIncomingData(baseSchema), authController.login)
+authRouter.get(endPoints.auth.refresh, authController.refresh)
