@@ -17,12 +17,12 @@ app.use(cookieParser())
 
 
 
-app.all('*', (request, response, next) => {
-    next(new NotFoundErr(`Route not found: ${ request.originalUrl }`))
-})
 
 app.use(`/api/v1/chat-app/${ endPoints.baseEndPoints.auth }`, authRouter)
 
+// app.all('*', (request, response, next) => {
+//     next(new NotFoundErr(`Route not found: `))
+// })
 
 app.use(globalErrorHandler)
 export default app

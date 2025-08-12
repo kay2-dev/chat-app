@@ -1,21 +1,24 @@
 import { Response, Request, NextFunction } from "express";
 import { BadRequestErr } from "../../shared/errorhandler/appErr";
+import { authService } from "./auth.service";
+import { NewUser } from "./auth.types";
 
 export const authController = {
     register: async (request: Request, response: Response, next: NextFunction) => {
         try
         {
-            response.json(201).json({})
+            await authService.register(request.body as NewUser)
+            response.status(201).json({ message: 'success' })
             next()
         } catch (error: any)
         {
-            next(new BadRequestErr(error.message));
+            next(new BadRequestErr(error));
         }
     },
     login: async (request: Request, response: Response, next: NextFunction) => {
         try
         {
-            response.json(201).json({})
+            response.status(201).json({})
             next()
         } catch (error: any)
         {

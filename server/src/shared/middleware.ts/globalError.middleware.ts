@@ -8,7 +8,9 @@ export const globalErrorHandler = (err: any, request: Request, response: Respons
     {
         return response.status(err.statusCode).json({
             status: "error",
-            message: err.message
+            message: err.message,
+            cause: err.cause,
+            stack: err.stack,
         });
     }
     return response.status(500).json({
