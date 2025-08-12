@@ -1,7 +1,5 @@
+import { LoginView } from "../views/LoginView";
+
 export const LoginPage = () => {
-	return (
-		<div>
-			<h1>Login</h1>
-		</div>
-	);
+	return <LoginView />;
 };

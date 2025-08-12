@@ -1,4 +1,4 @@
-import { Form, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
+import { Form, FormProvider, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
 import {
 	FormControl,
 	FormField,
@@ -7,9 +7,10 @@ import {
 	FormMessage
 } from "../../../components/ui/form";
 import { Input } from "../../../components/ui/input";
+import { Button } from "../../../components/ui/button";
 
 
-type formField<T extends FieldValues> = {
+export type formField<T extends FieldValues> = {
 	name: Path<T>;
 	label: string;
 	type: string;
@@ -24,21 +25,22 @@ interface IAuthFormProps<T extends FieldValues> {
 
 function AuthForm<T extends FieldValues> ({ fields, onSubmit, form }: IAuthFormProps<T>) {
     return (
-        <Form {...form}>
+        <FormProvider {...form}>
             <form onSubmit={ form.handleSubmit(onSubmit) } className="space-y-4">
                 { fields.map((field1) => (
-                    <FormField name={ field1.name } control={ form.control } render={ ({ field }) => (
+                    <FormField key={field1.name} name={ field1.name } control={ form.control } render={ ({ field }) => (
                     <FormItem>
                             <FormLabel>{ field1.label}</FormLabel>
                         <FormControl>
-                            <Input type={field1.type}  placeholder={field1.placeholder} {...field}/>
+                            <Input type={field1.type}  placeholder={field1.placeholder}  {...field}/>
                         </FormControl>
                         <FormMessage />
                     </FormItem>    
                    )}/>       
-                ))}
+                )) }
+                <Button type="submit" className="bg-blue-400">Submit</Button>
             </form>
-        </Form>
+        </FormProvider>
     );
 }
 
