@@ -1,5 +1,6 @@
-import { Form, FormProvider, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
+import {   type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
 import {
+    Form,
 	FormControl,
 	FormField,
 	FormItem,
@@ -25,7 +26,7 @@ interface IAuthFormProps<T extends FieldValues> {
 
 function AuthForm<T extends FieldValues> ({ fields, onSubmit, form }: IAuthFormProps<T>) {
     return (
-        <FormProvider {...form}>
+        <Form {...form}>
             <form onSubmit={ form.handleSubmit(onSubmit) } className="space-y-4">
                 { fields.map((field1) => (
                     <FormField key={field1.name} name={ field1.name } control={ form.control } render={ ({ field }) => (
@@ -40,7 +41,7 @@ function AuthForm<T extends FieldValues> ({ fields, onSubmit, form }: IAuthFormP
                 )) }
                 <Button type="submit" className="bg-blue-400">Submit</Button>
             </form>
-        </FormProvider>
+        </Form>
     );
 }
 
