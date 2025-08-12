@@ -1,0 +1,22 @@
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Drizzle ORM files
+drizzle/
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+
+# Jest coverage
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
