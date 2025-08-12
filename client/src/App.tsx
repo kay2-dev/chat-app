@@ -1,5 +1,7 @@
+import { AllRoutes } from "./AllRoutes";
+
 function App() {
-	return <div className="bg-red-300 text-red-500 font-bold">hello</div>;
+	return <AllRoutes />;
 }
 
 export default App;

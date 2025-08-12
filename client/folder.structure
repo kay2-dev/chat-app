@@ -41,3 +41,10 @@ src/
     axiosInstance.ts
   types/
     global.ts        # Global types if needed
+
+
+Well-structured and semantically correct.
+Easy to use and navigate (keyboard).
+Accessible with ARIA attributes and proper labels.
+Has support for client and server side validation.
+Well-styled and consistent with the rest of the application.
