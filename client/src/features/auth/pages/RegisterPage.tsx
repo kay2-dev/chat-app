@@ -1,7 +1,5 @@
+import { RegisterView } from "../views/RegisterView";
+
 export const RegisterPage = () => {
-	return (
-		<div>
-			<h1>Register</h1>
-		</div>
-	);
+	return <RegisterView />;
 };

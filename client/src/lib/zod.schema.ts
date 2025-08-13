@@ -14,7 +14,7 @@ export const loginSchema = z.object({
 export const registerSchema = loginSchema.extend({
     email: z.string().regex(emailRegex, { error: 'Invalid email format' }),
     username: z.string().max(100),
-    confirmPassword: z.string().regex(passwordRegex).min(8, { error: 'Password should not be less than 8 characters' })
+    confirmPassword: z.string()
 }).refine((data) => data.password === data.confirmPassword, { error: "Passwords must match" })
 
 export type TLoginValues = z.infer<typeof loginSchema>
