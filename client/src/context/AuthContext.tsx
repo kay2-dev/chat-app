@@ -26,7 +26,8 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
     
 	const loginMutation = useMutation({
 		mutationFn: AuthService.login,
-		onSuccess: data => {
+        onSuccess: data => {
+            console.log(data)
             TokenService.setAccessToken(data.accessToken);
             setUser(data.user)
 		}

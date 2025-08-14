@@ -5,6 +5,7 @@ import { NotFoundErr } from './shared/errorhandler/appErr'
 import { globalErrorHandler } from './shared/middleware.ts/globalError.middleware'
 import { endPoints } from './shared/constant/endPoints.constants'
 import { authRouter } from './modules/auth/auth.routes'
+import { appConfig } from './config/confilg'
 
 
 const app = express()
@@ -12,7 +13,7 @@ const app = express()
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
-app.use(cors({ origin: '*' }))
+app.use(cors({ origin: appConfig.origin, credentials: true }))
 app.use(cookieParser())
 
 

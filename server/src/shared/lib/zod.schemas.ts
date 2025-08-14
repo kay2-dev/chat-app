@@ -1,13 +1,14 @@
 import z from "zod"
 
 
-const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{6,}$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d]{8,}$/
 
 export const baseSchema = z.object({
-    username: z.string().min(2).max(100).optional(),
+    username: z.string().optional(),
     email: z.string().email().optional(),
     password: z.string().min(6).max(100).regex(passwordRegex, "Password must contain uppercase, lowercase, number, and special character"),
-}).refine((data) => data.email || data.username, { message: "Either username or email is required", path: [ 'username', 'email' ] })
+})
 
 
 export const registerSchema = baseSchema.extend({
