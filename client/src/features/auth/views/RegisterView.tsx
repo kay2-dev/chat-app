@@ -3,6 +3,7 @@ import { registerSchema, type TRegisterValues } from "../../../lib/zod.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import AuthForm, { type formField } from "../component/AuthForm";
 import { useAuth } from "../../../context/AuthContext";
+import { parsedApiError } from "../../../lib/errorHandler";
 
 
 
@@ -48,7 +49,13 @@ export const RegisterView = () => {
     }})
     
     const onSubmit = async (value: TRegisterValues) => {
-        await register(value)
-    }
+       try {
+           await register(value)        
+       } catch (error)
+       {
+          const parsedError = parsedApiError(error)
+          form.setError("root", {type:'server', message:parsedError.message})
+       }
+ }
     return <AuthForm<TRegisterValues> fields={registerFields} onSubmit={onSubmit} form={form} />;
 };

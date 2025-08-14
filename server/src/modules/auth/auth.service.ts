@@ -16,8 +16,7 @@ export const authService = {
         try
         {
             const hashPassword = await bcrypt.hash(data.password, 10)
-            await userRepository.create({ ...data, password: hashPassword })
-            return
+            return await userRepository.create({ ...data, password: hashPassword })
         } catch (error)
         {
             throw error

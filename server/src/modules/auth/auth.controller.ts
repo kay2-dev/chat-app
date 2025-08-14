@@ -19,6 +19,7 @@ export const authController = {
             next()
         } catch (error: any)
         {
+            console.log(error.cause.error)
             next(new BadRequestErr(error));
         }
     },

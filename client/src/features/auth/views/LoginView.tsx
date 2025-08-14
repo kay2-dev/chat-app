@@ -3,6 +3,7 @@ import { loginSchema, type TLoginValues } from "../../../lib/zod.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import AuthForm, { type formField } from "../component/AuthForm";
 import { useAuth } from "../../../context/AuthContext";
+import { parsedApiError } from "../../../lib/errorHandler";
 
 
 
@@ -36,7 +37,14 @@ export const LoginView = () => {
     }})
     
     const onSubmit = async (value: TLoginValues) => {
-        await login(value)
+
+        try {
+            await login(value)   
+        } catch (error)
+        {
+            const parsedError = parsedApiError(error)
+            form.setError("root", {type:'server', message:parsedError.message})
+        }
     }
 	return <AuthForm<TLoginValues> fields={loginFields} onSubmit={onSubmit} form={form} />;
 };

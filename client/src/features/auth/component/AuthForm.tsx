@@ -21,13 +21,17 @@ export type formField<T extends FieldValues> = {
 interface IAuthFormProps<T extends FieldValues> {
 	fields: formField<T>[];
     onSubmit: (value: T) => void;
-    form:UseFormReturn<T>
+    form: UseFormReturn<T>
 }
 
-function AuthForm<T extends FieldValues> ({ fields, onSubmit, form }: IAuthFormProps<T>) {
+
+
+
+function AuthForm<T extends FieldValues> ({ fields, onSubmit, form,  }: IAuthFormProps<T>) {
     return (
         <Form {...form}>
             <form onSubmit={ form.handleSubmit(onSubmit) } className="space-y-4">
+                { form.formState.errors.root?.message && <p>{form.formState.errors.root.message}</p>}
                 { fields.map((field1) => (
                     <FormField key={field1.name} name={ field1.name } control={ form.control } render={ ({ field }) => (
                     <FormItem>
