@@ -7,6 +7,7 @@ export const endPoints = {
     auth: {
         register: '/register',
         login: '/login',
+        me: '/me',
         refresh: '/refresh'
     }
 }

@@ -3,6 +3,7 @@ import { UserRepository } from "./auth.repository"
 import { NewUser, TUser } from "./auth.types"
 import bcrypt from 'bcryptjs'
 import { jwtHandler } from "./auth.utils"
+import { JwtPayload } from "jsonwebtoken"
 
 
 
@@ -45,5 +46,16 @@ export const authService = {
         {
             throw error
         }
+    },
+    getCurrentlyLoggedInUser: async (payLoad: JwtPayload) => {
+        const { id } = payLoad
+        try
+        {
+            return await userRepository.findById(id)
+        } catch (error)
+        {
+            throw error
+        }
     }
+
 }

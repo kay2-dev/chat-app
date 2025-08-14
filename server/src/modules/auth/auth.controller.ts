@@ -1,5 +1,5 @@
 import { Response, Request, NextFunction } from "express";
-import { BadRequestErr } from "../../shared/errorhandler/appErr";
+import { BadRequestErr, UnauthorizedErr } from "../../shared/errorhandler/appErr";
 import { authService } from "./auth.service";
 import { NewUser, TUser } from "./auth.types";
 import { cookieOption } from "../../shared/constant/config.constant";
@@ -36,6 +36,19 @@ export const authController = {
         } catch (error: any)
         {
             next(new BadRequestErr(error.message));
+        }
+    },
+    getCurrentlyLoggedInUser: async (request: Request, response: Response, next: NextFunction) => {
+        try
+        {
+            const loggedInUser = await authService.getCurrentlyLoggedInUser(request.user! as JwtPayload)
+            response.status(200).json({
+                user: loggedInUser
+            })
+            next()
+        } catch (error: any)
+        {
+            next(new UnauthorizedErr(error.message))
         }
     },
     refresh: async (request: Request, response: Response, next: NextFunction) => {
