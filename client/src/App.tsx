@@ -1,7 +1,12 @@
 import { AllRoutes } from "./AllRoutes";
+import { Appprovider } from "./AppProvider";
 
 function App() {
-	return <AllRoutes />;
+	return (
+		<Appprovider>
+			<AllRoutes />
+		</Appprovider>
+	);
 }
 
 export default App;
