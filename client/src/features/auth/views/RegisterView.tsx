@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { registerSchema, type TRegisterValues } from "../../../lib/zod.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import AuthForm, { type formField } from "../component/AuthForm";
+import { useAuth } from "../../../context/AuthContext";
 
 
 
@@ -36,6 +37,8 @@ const registerFields: formField<TRegisterValues>[] = [
 
 export const RegisterView = () => {
 
+    const {register} = useAuth()
+
     const form = useForm<TRegisterValues>({
         resolver: zodResolver(registerSchema), defaultValues: {
             email: '',
@@ -44,8 +47,8 @@ export const RegisterView = () => {
             confirmPassword:'',
     }})
     
-    const onSubmit = (value: TRegisterValues) => {
-        console.log("Login form submitted with values:", value);
+    const onSubmit = async (value: TRegisterValues) => {
+        await register(value)
     }
     return <AuthForm<TRegisterValues> fields={registerFields} onSubmit={onSubmit} form={form} />;
 };
