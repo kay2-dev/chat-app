@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { loginSchema, type TLoginValues } from "../../../lib/zod.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import AuthForm, { type formField } from "../component/AuthForm";
+import { useAuth } from "../../../context/AuthContext";
 
 
 
@@ -25,6 +26,8 @@ const loginFields: formField<TLoginValues>[] = [
 
 export const LoginView = () => {
 
+
+    const { login } = useAuth()
     const form = useForm<TLoginValues>({
         resolver: zodResolver(loginSchema), defaultValues: {
             email: '',
@@ -32,8 +35,8 @@ export const LoginView = () => {
             username:'',
     }})
     
-    const onSubmit = (value: TLoginValues) => {
-        console.log("Login form submitted with values:", value);
+    const onSubmit = async (value: TLoginValues) => {
+        await login(value)
     }
 	return <AuthForm<TLoginValues> fields={loginFields} onSubmit={onSubmit} form={form} />;
 };

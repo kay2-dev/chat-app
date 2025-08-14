@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { AuthService } from "../features/auth/services/auth.service";
 import { TokenService } from "../lib/token";
@@ -52,7 +52,7 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
 };
 
 export const useAuth = () => {
-	const context = createContext(authContext);
+	const context = useContext(authContext);
 	if (!context) throw new Error("useAuth must be used within AuthProvider");
 	return context;
 };
