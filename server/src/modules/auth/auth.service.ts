@@ -30,8 +30,16 @@ export const authService = {
             const isAuthDetailsValid = usersFound.length !== 0 && await bcrypt.compare(data.password, userFound.password)
             if (!isAuthDetailsValid) throw new UnauthorizedErr('Invalid Login credentials')
 
+
             const { refreshToken, acessToken } = jwtHandler.generateToken(userFound.id)
-            return { refreshToken, acessToken }
+
+            const userDetails = {
+                id: userFound.id,
+                email: userFound.email,
+                username: userFound.username
+            }
+
+            return { refreshToken, acessToken, userDetails }
 
         } catch (error)
         {

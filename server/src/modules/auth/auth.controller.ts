@@ -25,11 +25,12 @@ export const authController = {
     login: async (request: Request, response: Response, next: NextFunction) => {
         try
         {
-            const { refreshToken, acessToken } = await authService.login(request.body as TUser)
+            const { refreshToken, acessToken, userDetails } = await authService.login(request.body as TUser)
 
             response.cookie('refreshToken', refreshToken, cookieOption).status(201).json({
                 message: 'Login succesful',
-                accesToken: acessToken
+                accesToken: acessToken,
+                user: userDetails
             })
             next()
         } catch (error: any)
