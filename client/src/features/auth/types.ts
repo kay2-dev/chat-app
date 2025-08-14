@@ -13,3 +13,8 @@ export type LoginResponseType = {
     user: User
     accessToken: string
 }
+
+export type RegisteresponseType = {
+    user: User
+    accessToken: string
+}

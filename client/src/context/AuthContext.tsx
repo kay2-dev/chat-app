@@ -1,0 +1,58 @@
+import { createContext, useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { AuthService } from "../features/auth/services/auth.service";
+import { TokenService } from "../lib/token";
+import type { LoginResponseType, RegisteresponseType, User } from "../features/auth/types";
+import { useNavigate } from "react-router-dom";
+import type { TLoginValues, TRegisterValues } from "../lib/zod.schema";
+
+
+//
+
+type TAuthContext = {
+    login: (payload: TLoginValues) => Promise<LoginResponseType>,
+    register:(payload:TRegisterValues) => Promise<RegisteresponseType>
+}
+
+const authContext = createContext<TAuthContext | undefined>(undefined);
+
+interface IAuthProvider {
+	children: React.ReactNode;
+}
+
+export const AuthProvider = ({ children }: IAuthProvider) => {
+    const [ user, setUser ] = useState<User | null>(null)
+    const navigate = useNavigate()
+    
+	const loginMutation = useMutation({
+		mutationFn: AuthService.login,
+		onSuccess: data => {
+            TokenService.setAccessToken(data.accessToken);
+            setUser(data.user)
+		}
+    });
+    
+    const registerMutation = useMutation({
+        mutationFn: AuthService.register,
+        onSuccess: () => {
+            navigate('/login')
+        }
+    })
+
+    const value:TAuthContext = {
+        login: (payload: TLoginValues) => loginMutation.mutateAsync(payload),
+        register: (payload: TRegisterValues) =>registerMutation.mutateAsync(payload),
+    } 
+
+	return (
+		<authContext.Provider value={value}>
+			{children}
+		</authContext.Provider>
+	);
+};
+
+export const useAuth = () => {
+	const context = createContext(authContext);
+	if (!context) throw new Error("useAuth must be used within AuthProvider");
+	return context;
+};
