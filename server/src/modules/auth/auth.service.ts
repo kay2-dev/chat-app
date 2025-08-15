@@ -31,7 +31,7 @@ export const authService = {
             if (!isAuthDetailsValid) throw new UnauthorizedErr('Invalid Login credentials')
 
 
-            const { refreshToken, acessToken } = jwtHandler.generateToken(userFound.id)
+            const { refreshToken, accessToken } = jwtHandler.generateToken(userFound.id)
 
             const userDetails = {
                 id: userFound.id,
@@ -39,7 +39,7 @@ export const authService = {
                 username: userFound.username
             }
 
-            return { refreshToken, acessToken, userDetails }
+            return { refreshToken, accessToken, userDetails }
 
         } catch (error)
         {

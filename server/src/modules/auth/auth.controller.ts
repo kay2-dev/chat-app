@@ -26,11 +26,11 @@ export const authController = {
     login: async (request: Request, response: Response, next: NextFunction) => {
         try
         {
-            const { refreshToken, acessToken, userDetails } = await authService.login(request.body as TUser)
+            const { refreshToken, accessToken, userDetails } = await authService.login(request.body as TUser)
 
             response.cookie('refreshToken', refreshToken, cookieOption).status(201).json({
                 message: 'Login succesful',
-                accesToken: acessToken,
+                accessToken,
                 user: userDetails
             })
             next()
@@ -60,8 +60,8 @@ export const authController = {
                 throw new BadRequestErr('bad request')
 
             const payLoad = jwtHandler.verify(refreshTokenInCookie) as JwtPayload
-            const { acessToken, refreshToken } = jwtHandler.generateToken(payLoad.id)
-            response.cookie('refreshToken', refreshToken, cookieOption).status(200).json({ accessToken: acessToken })
+            const { accessToken, refreshToken } = jwtHandler.generateToken(payLoad.id)
+            response.cookie('refreshToken', refreshToken, cookieOption).status(200).json({ accessToken })
 
             next()
         } catch (error: any)
