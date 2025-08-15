@@ -5,7 +5,7 @@ export type User = {
     username?: string
 }
 
-export type AuthResponseType = {
+export type RefreshResponseType = {
     accessToken: string
 }
 

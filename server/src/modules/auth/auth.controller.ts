@@ -60,7 +60,7 @@ export const authController = {
 
             const payLoad = jwtHandler.verify(refreshTokenInCookie) as JwtPayload
             const { acessToken, refreshToken } = jwtHandler.generateToken(payLoad.id)
-            response.cookie('refreshToken', refreshToken, cookieOption).status(200).json({ acessToken })
+            response.cookie('refreshToken', refreshToken, cookieOption).status(200).json({ accessToken: acessToken })
 
             next()
         } catch (error: any)
