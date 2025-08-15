@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { AuthService } from "../features/auth/services/auth.service";
 import { TokenService } from "../lib/token";
 import type { LoginResponseType, RegisteresponseType, User } from "../features/auth/types";
@@ -11,7 +11,9 @@ import type { TLoginValues, TRegisterValues } from "../lib/zod.schema";
 
 type TAuthContext = {
     login: (payload: TLoginValues) => Promise<LoginResponseType>,
-    register:(payload:TRegisterValues) => Promise<RegisteresponseType>
+    register: (payload: TRegisterValues) => Promise<RegisteresponseType>
+    isLoading: boolean,
+    isAuthnticated:boolean
 }
 
 const authContext = createContext<TAuthContext | undefined>(undefined);
@@ -23,6 +25,18 @@ interface IAuthProvider {
 export const AuthProvider = ({ children }: IAuthProvider) => {
     const [ user, setUser ] = useState<User | null>(null)
     const navigate = useNavigate()
+
+
+    const { isLoading, isFetching} = useQuery({
+        queryKey: [ 'me' ],
+        queryFn: AuthService.me,
+        enabled: !!TokenService.getAccessToken(),
+        retry: false,
+        select (data) {
+            setUser(data)
+        },
+    },
+    )
     
 	const loginMutation = useMutation({
 		mutationFn: AuthService.login,
@@ -42,7 +56,9 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
 
     const value:TAuthContext = {
         login: (payload: TLoginValues) => loginMutation.mutateAsync(payload),
-        register: (payload: TRegisterValues) =>registerMutation.mutateAsync(payload),
+        register: (payload: TRegisterValues) => registerMutation.mutateAsync(payload),
+        isLoading: isLoading || loginMutation.isPending || registerMutation.isPending,
+        isAuthnticated:!!user
     } 
 
 	return (
