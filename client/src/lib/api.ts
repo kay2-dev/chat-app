@@ -2,9 +2,8 @@
 // create axios instance
 // create axios interceptor to attach accessToken on request
 
-import axios, { AxiosError, type AxiosInstance } from "axios"
+import axios, { AxiosError } from "axios"
 import { TokenService } from "./token"
-import { config } from "zod"
 import type { RefreshResponseType } from "../features/auth/types"
 
 
