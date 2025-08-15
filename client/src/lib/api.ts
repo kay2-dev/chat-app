@@ -74,7 +74,7 @@ api.interceptors.response.use((res) => res,
 
             try
             {
-                const refreshRes = await api.post<RefreshResponseType>('/auth/refesh')
+                const refreshRes = await api.post<RefreshResponseType>('/auth/refresh')
                 const newToken = refreshRes.data.accessToken
                 onRefreshed(newToken)
 
