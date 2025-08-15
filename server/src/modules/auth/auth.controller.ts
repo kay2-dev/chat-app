@@ -56,12 +56,23 @@ export const authController = {
         try
         {
             const refreshTokenInCookie = request.cookies?.refreshToken
-            if (!refreshTokenInCookie) throw new BadRequestErr('bad request')
+            if (!refreshTokenInCookie)
+                throw new BadRequestErr('bad request')
 
             const payLoad = jwtHandler.verify(refreshTokenInCookie) as JwtPayload
             const { acessToken, refreshToken } = jwtHandler.generateToken(payLoad.id)
             response.cookie('refreshToken', refreshToken, cookieOption).status(200).json({ accessToken: acessToken })
 
+            next()
+        } catch (error: any)
+        {
+            next(new BadRequestErr(error.message))
+        }
+    },
+    logOut: async (request: Request, response: Response, next: NextFunction) => {
+        try
+        {
+            response.cookie('refreshToken', '', cookieOption).status(200).json({ message: "LoggOut Succesfull" })
             next()
         } catch (error: any)
         {

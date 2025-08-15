@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AuthService } from "../features/auth/services/auth.service";
 import { TokenService } from "../lib/token";
 import type { LoginResponseType, RegisteresponseType, User } from "../features/auth/types";
@@ -23,6 +23,7 @@ interface IAuthProvider {
 }
 
 export const AuthProvider = ({ children }: IAuthProvider) => {
+    const qc = useQueryClient()
     const [ user, setUser ] = useState<User | null>(null)
     const navigate = useNavigate()
 
@@ -34,6 +35,7 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
         retry: false,
         select (data) {
             setUser(data)
+            qc.setQueryData(['me'], data)
         },
     },
     )
