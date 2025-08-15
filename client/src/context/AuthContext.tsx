@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AuthService } from "../features/auth/services/auth.service";
 import { TokenService } from "../lib/token";
@@ -70,6 +70,18 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
             qc.clear()
         }
     }
+
+    useEffect(() => {
+     const onLogout = () => {
+        TokenService.clearAccessToken();
+        setUser(null);
+        try {
+            qc.clear();
+        } catch {}
+    };
+    window.addEventListener("auth:logout", onLogout);
+    return () => window.removeEventListener("auth:logout", onLogout);
+    }, [qc])
 
     const value:TAuthContext = {
         login: (payload: TLoginValues) => loginMutation.mutateAsync(payload),
