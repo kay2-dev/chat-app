@@ -12,6 +12,8 @@ import type { TLoginValues, TRegisterValues } from "../lib/zod.schema";
 type TAuthContext = {
     login: (payload: TLoginValues) => Promise<LoginResponseType>,
     register: (payload: TRegisterValues) => Promise<RegisteresponseType>
+    logOut: () => Promise<void>,
+    revalidate:()=>Promise<void>
     isLoading: boolean,
     isAuthnticated:boolean
 }
@@ -28,7 +30,7 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
     const navigate = useNavigate()
 
 
-    const { isLoading, isFetching} = useQuery({
+    const { isLoading, refetch} = useQuery({
         queryKey: [ 'me' ],
         queryFn: AuthService.me,
         enabled: !!TokenService.getAccessToken(),
@@ -56,9 +58,26 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
         }
     })
 
+    const logOut = async () => {
+        try {
+            await AuthService.logout()
+        } catch (error) {
+            
+        } finally
+        {
+            TokenService.clearAccessToken()
+            setUser(null)
+            qc.clear()
+        }
+    }
+
     const value:TAuthContext = {
         login: (payload: TLoginValues) => loginMutation.mutateAsync(payload),
         register: (payload: TRegisterValues) => registerMutation.mutateAsync(payload),
+        logOut,
+        revalidate: async () => {
+            await refetch()
+        },
         isLoading: isLoading || loginMutation.isPending || registerMutation.isPending,
         isAuthnticated:!!user
     } 
