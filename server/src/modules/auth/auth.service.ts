@@ -50,9 +50,12 @@ export const authService = {
         const { id } = payLoad
         try
         {
-            return await userRepository.findById(id)
+            console.log('hello before user found')
+            const userFound = await userRepository.findById(id)
+            return userFound
         } catch (error)
         {
+            console.log(error)
             throw error
         }
     }

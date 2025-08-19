@@ -42,7 +42,9 @@ export const authController = {
     getCurrentlyLoggedInUser: async (request: Request, response: Response, next: NextFunction) => {
         try
         {
+            console.log('hello')
             const loggedInUser = await authService.getCurrentlyLoggedInUser(request.user! as JwtPayload)
+            console.log(loggedInUser)
             response.status(200).json({
                 user: loggedInUser
             })

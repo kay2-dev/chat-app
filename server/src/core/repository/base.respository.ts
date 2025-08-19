@@ -1,5 +1,6 @@
 import { PgTable } from "drizzle-orm/pg-core";
 import { db } from "../../db";
+import { eq } from "drizzle-orm";
 
 export abstract class BaseRepository<TTable extends PgTable<any>, TRow> {
     protected readonly db = db;
@@ -15,8 +16,10 @@ export abstract class BaseRepository<TTable extends PgTable<any>, TRow> {
     }
 
     async findById (id: string): Promise<TRow | null> {
+        console.log(id)
         // @ts-expect-error: Drizzle type inference limitation
-        const result = await this.db.select().from(this.table).where({ id }).limit(1);
+        const result = await this.db.select().from(this.table).where(eq(this.table.id, id));
+
         return result[ 0 ] || null;
     }
 

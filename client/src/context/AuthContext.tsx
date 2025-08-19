@@ -29,19 +29,17 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
     const [ user, setUser ] = useState<User | null>(null)
     const navigate = useNavigate()
 
+    console.log(user)
 
-    const { isLoading, refetch} = useQuery({
-        queryKey: [ 'me' ],
-        queryFn: AuthService.me,
-        enabled: !!TokenService.getAccessToken(),
-        retry: false,
-        select (data) {
-            setUser(data)
-            qc.setQueryData(['me'], data)
-        },
-    },
-    )
-    
+
+    const { isLoading, refetch } = useQuery({
+    queryKey: ["me"],
+    queryFn: AuthService.me,
+    enabled: false,
+    retry: false,
+  // v5: callbacks go here directly
+});
+
 	const loginMutation = useMutation({
 		mutationFn: AuthService.login,
         onSuccess: data => {
@@ -70,17 +68,17 @@ export const AuthProvider = ({ children }: IAuthProvider) => {
         }
     }
 
-    useEffect(() => {
-     const onLogout = () => {
-        TokenService.clearAccessToken();
-        setUser(null);
-        try {
-            qc.clear();
-        } catch {}
-    };
-    window.addEventListener("auth:logout", onLogout);
-    return () => window.removeEventListener("auth:logout", onLogout);
-    }, [qc])
+    // useEffect(() => {
+    //  const onLogout = () => {
+    //     TokenService.clearAccessToken();
+    //     setUser(null);
+    //     try {
+    //         qc.clear();
+    //     } catch {}
+    // };
+    // window.addEventListener("auth:logout", onLogout);
+    // return () => window.removeEventListener("auth:logout", onLogout);
+    // }, [qc])
 
     const value:TAuthContext = {
         login: (payload: TLoginValues) => loginMutation.mutateAsync(payload),
